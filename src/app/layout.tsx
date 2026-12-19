@@ -24,7 +24,6 @@ export const metadata: Metadata = {
     template: `%s | ${SITE.name}`,
   },
   description: SITE.description,
-  keywords: SITE.keywords,
   applicationName: SITE.name,
   authors: [{ name: "Maciej Lubowski", url: SITE.url }],
   creator: "Maciej Lubowski",

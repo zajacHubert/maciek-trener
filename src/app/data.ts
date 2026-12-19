@@ -1,6 +1,6 @@
 // Treści strony w jednym miejscu – zmiany cen, pakietów czy kontaktu tylko tutaj.
 
-/** Adres strony i teksty SEO (tytuł, opis, słowa kluczowe).
+/** Adres strony i teksty SEO (tytuł, opis).
     Adres można nadpisać zmienną NEXT_PUBLIC_SITE_URL (np. do testów). */
 export const SITE = {
   url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://maciejlubowski.pl")
@@ -8,20 +8,7 @@ export const SITE = {
   name: "Maciej Lubowski – Trener personalny",
   title: "Trener personalny Warszawa Ursynów | Maciej Lubowski",
   description:
-    "Maciej Lubowski – trener personalny w Warszawie na Ursynowie. Ponad 10 lat doświadczenia, indywidualny plan treningowy i dieta. Umów bezpłatną konsultację.",
-  keywords: [
-    "trener personalny Warszawa",
-    "trener personalny Ursynów",
-    "trening personalny Warszawa",
-    "treningi personalne Ursynów",
-    "trener personalny Zdrofit",
-    "trener personalny Natolin",
-    "trener personalny Kabaty",
-    "redukcja tkanki tłuszczowej",
-    "budowa masy mięśniowej",
-    "plan treningowy i dieta",
-    "Maciej Lubowski",
-  ],
+    "Maciej Lubowski – trener personalny w Warszawie na Ursynowie (Zdrofit Koński Jar, metro Ursynów, blisko Natolina i Kabat). Ponad 10 lat doświadczenia, plan treningowy i dieta. Bezpłatna konsultacja.",
 };
 
 export const NAV = [
@@ -244,3 +231,50 @@ export const ADDRESS = {
   city: "02-785 Warszawa",
   transit: "Stacja metra Ursynów",
 };
+
+export const QUALIFICATIONS: string[] = [];
+
+const pricePerSession = (plan: Plan) =>
+  Math.round(
+    Number(plan.price.replace(/\D/g, "")) /
+      Number(plan.features[0].match(/\d+/)?.[0] ?? 1),
+  );
+
+const listJoin = (items: string[]) =>
+  items.length > 1
+    ? `${items.slice(0, -1).join(", ")} lub ${items.at(-1)}`
+    : items.join("");
+
+export const FAQ: { question: string; answer: string }[] = [
+  {
+    question: "Ile kosztuje trening personalny na Ursynowie?",
+    answer:
+      `Pojedynczy trening personalny (60 minut) kosztuje ${SINGLE_SESSION.price}. ` +
+      PLANS.map(
+        (plan) =>
+          `${plan.name} kosztuje ${plan.price} i obejmuje ${plan.features[0].replace(/ \(.*\)/, "")} (ok. ${pricePerSession(plan)} zł za trening).`,
+      ).join(" "),
+  },
+  {
+    question: "Gdzie odbywają się treningi?",
+    answer: `W klubie ${ADDRESS.place}, ${ADDRESS.street}, ${ADDRESS.city} (Ursynów), przy stacji metra Ursynów – kilka minut od Natolina i Kabat.`,
+  },
+  {
+    question: "Czy mogę trenować z kartą Multisport?",
+    answer: `Tak. Wejście do klubu ${ADDRESS.place} opłacisz kartą ${listJoin(PARTNER_CARDS.map((card) => card.name))}. Karta nie obejmuje samego treningu personalnego – ten opłacasz osobno, według cennika.`,
+  },
+  {
+    question: "Czy pierwsza konsultacja jest płatna?",
+    answer:
+      "Nie. Pierwsza konsultacja (30–45 minut) jest bezpłatna. Rozmawiamy o Twoim celu, doświadczeniu treningowym i zdrowiu, a potem decydujesz, czy chcesz zacząć współpracę.",
+  },
+  {
+    question: "Czy prowadzisz współpracę online?",
+    answer: `Tak. ${ONLINE_PLAN.name} kosztuje ${ONLINE_PLAN.price}. Obejmuje indywidualny plan treningowy i dietę, raport postępów raz w tygodniu oraz konsultację video raz w tygodniu. To opcja dla osób, które trenują samodzielnie – także poza Warszawą.`,
+  },
+  {
+    question: "Dla kogo są treningi personalne?",
+    answer:
+      "Najczęściej trenuję z osobami w wieku 25–55 lat – zapracowanymi, często rodzicami – które chcą schudnąć, zbudować mięśnie, poprawić sylwetkę, mobilność i zdrowie. Plan dopasowuję do Twojego poziomu, czasu i historii zdrowotnej.",
+  },
+];

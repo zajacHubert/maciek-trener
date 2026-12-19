@@ -1,9 +1,11 @@
 import {
   ADDRESS,
   CONTACT,
+  FAQ,
   INSTAGRAM_URL,
   ONLINE_PLAN,
   PLANS,
+  QUALIFICATIONS,
   SINGLE_SESSION,
   SITE,
 } from "./data";
@@ -41,6 +43,12 @@ const data = {
       sameAs: [INSTAGRAM_URL],
       homeLocation: { "@type": "City", name: "Warszawa" },
       worksFor: { "@id": `${SITE.url}/#business` },
+      ...(QUALIFICATIONS.length > 0 && {
+        hasCredential: QUALIFICATIONS.map((name) => ({
+          "@type": "EducationalOccupationalCredential",
+          name,
+        })),
+      }),
       knowsAbout: [
         "trening personalny",
         "trening siłowy",
@@ -79,6 +87,9 @@ const data = {
         { "@type": "AdministrativeArea", name: "Ursynów" },
       ],
       founder: { "@id": `${SITE.url}/#person` },
+      hasMap: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+        `${ADDRESS.place}, ${ADDRESS.street}, ${ADDRESS.city}`,
+      )}`,
       sameAs: [INSTAGRAM_URL],
       hasOfferCatalog: {
         "@type": "OfferCatalog",
@@ -96,6 +107,17 @@ const data = {
           },
         })),
       },
+    },
+    {
+      "@type": "FAQPage",
+      "@id": `${SITE.url}/#faq`,
+      url: `${SITE.url}/`,
+      inLanguage: "pl-PL",
+      mainEntity: FAQ.map((item) => ({
+        "@type": "Question",
+        name: item.question,
+        acceptedAnswer: { "@type": "Answer", text: item.answer },
+      })),
     },
   ],
 };

@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image, { getImageProps } from "next/image";
 import styles from "./page.module.css";
 import ChoosePlanLink from "./ChoosePlanLink";
 import ContactForm from "./ContactForm";
@@ -9,6 +9,7 @@ import StructuredData from "./StructuredData";
 import {
   ADDRESS,
   CONTACT,
+  FAQ,
   FEATURED_LABEL,
   INSTAGRAM_URL,
   PHONE_URL,
@@ -17,6 +18,7 @@ import {
   ONLINE_PLAN,
   PARTNER_CARDS,
   PLANS,
+  QUALIFICATIONS,
   SINGLE_SESSION,
   STATS,
   STEPS,
@@ -132,7 +134,10 @@ export default function Home() {
           <div className={styles.heroContent}>
             <h1 className={styles.heroTitle}>
               Maciej Lubowski
-              <span className={styles.heroSubtitle}>Trener personalny</span>
+              <span className={styles.heroSubtitle}>
+                Trener personalny{" "}
+                <span className={styles.heroCity}>Warszawa Ursynów</span>
+              </span>
             </h1>
             <p className={styles.heroTagline}>
               Zbudujmy formę, z której będziesz dumny
@@ -147,7 +152,7 @@ export default function Home() {
               >
                 <path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z" />
               </svg>
-              Warszawa · Ursynów
+              {ADDRESS.place}
             </a>
             <div className={styles.heroButtons}>
               <a href="#cennik" className={styles.btnOutline}>
@@ -194,8 +199,9 @@ export default function Home() {
               <h2 className={styles.sectionTitle}>Poznaj trenera</h2>
               <p className={styles.lead}>
                 Nazywam się Maciej Lubowski. Mam <TrainerAge /> lat. Od ponad
-                dekady pracuję jako trener personalny, a moja przygoda z
-                siłownią trwa nieprzerwanie od <TrainingYears /> lat.
+                dekady pracuję jako trener personalny w Warszawie na
+                Ursynowie, a moja przygoda z siłownią trwa nieprzerwanie od{" "}
+                <TrainingYears /> lat.
               </p>
               <p>
                 Kursy i szkolenia dały mi podstawy, ale to tysiące godzin
@@ -203,6 +209,18 @@ export default function Home() {
                 Nie wierzę w gotowe szablony i drogi na skróty. Twój plan musi
                 być skrojony pod Twoje życie, Twoje cele i Twój czas.
               </p>
+              {QUALIFICATIONS.length > 0 && (
+                <>
+                  <h3 className={styles.qualificationsTitle}>
+                    Kwalifikacje i certyfikaty
+                  </h3>
+                  <ul className={styles.qualifications}>
+                    {QUALIFICATIONS.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </>
+              )}
               <blockquote className={styles.quote}>
                 <span>„Zacznij tam, gdzie jesteś.</span>{" "}
                 <span>Użyj tego, co masz.</span>{" "}
@@ -379,10 +397,11 @@ export default function Home() {
             <div>
               <h2 className={styles.sectionTitle}>Lokalizacja</h2>
               <p className={styles.lead}>
-                Treningi prowadzę na warszawskim Ursynowie, w jednym z klubów
-                sieci Zdrofit. Obiekt oferuje saunę, sale fitness oraz oddzielną
-                strefę cardio, a sama siłownia wyposażona jest w sprzęt
-                najwyższej klasy marki Hammer Strength.
+                Treningi prowadzę na warszawskim Ursynowie, w klubie{" "}
+                {ADDRESS.place} przy stacji metra Ursynów – kilka minut od
+                Natolina i Kabat. Obiekt oferuje saunę, sale fitness oraz
+                oddzielną strefę cardio, a sama siłownia wyposażona jest
+                w sprzęt najwyższej klasy marki Hammer Strength.
               </p>
             </div>
             <div className={styles.studioInfo}>
@@ -432,12 +451,28 @@ export default function Home() {
           </div>
         </section>
 
+        <section id="faq" className={cx(styles.section, styles.sectionAlt)}>
+          <div className={styles.container}>
+            <p className={styles.eyebrow}>FAQ</p>
+            <h2 className={styles.sectionTitle}>Najczęstsze pytania</h2>
+            <div className={styles.faq}>
+              {FAQ.map((item) => (
+                <article key={item.question} className={styles.faqItem}>
+                  <h3>{item.question}</h3>
+                  <p>{item.answer}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
         <section
           id="kontakt"
           className={cx(styles.section, styles.contactSection, styles.concrete)}
         >
           <MirrorPhotoBg
             src="/images/trener-hantle-lustro.jpg"
+            alt="Maciej Lubowski z hantlami przed lustrem na siłowni"
             className={styles.contactMirror}
           />
           <div className={cx(styles.container, styles.contact)}>
@@ -489,7 +524,7 @@ export default function Home() {
                 Telefon: na samym dole, pod formularzem. */}
             <Image
               src="/images/logo-maciej-lubowski-przezroczyste.png"
-              alt=""
+              alt="Logo Maciej Lubowski – trener personalny"
               width={420}
               height={397}
               sizes="(max-width: 960px) 112px, 176px"
@@ -545,28 +580,51 @@ function PhoneIcon() {
 
 /* Tło sekcji ze zdjęciem: na komputerze ostre zdjęcie na środku, a po
    bokach jego rozmyte lustrzane odbicia, łagodnie znikające w tle; na
-   telefonie samo zdjęcie na całą szerokość. To samo zdjęcie (ten sam plik,
-   pobierany raz) w środku i w odbiciach. */
+   telefonie samo zdjęcie na całą szerokość. */
 function MirrorPhotoBg({
   src,
+  alt,
   className,
 }: {
   src: string;
+  alt: string;
   className?: string;
 }) {
-  const photo = (
-    <Image src={src} alt="" fill sizes="(max-width: 960px) 200vw, 60vw" />
-  );
+  const { srcSet = "" } = getImageProps({
+    src,
+    alt: "",
+    width: 640,
+    height: 877,
+  }).props;
+  const blurImage = `image-set(${srcSet
+    .split(", ")
+    .map((entry) => {
+      const [url, density] = entry.split(" ");
+      return `url("${url}") ${density}`;
+    })
+    .join(", ")})`;
   return (
-    <div className={cx(styles.mirrorBg, className)} aria-hidden="true">
+    <div className={cx(styles.mirrorBg, className)}>
       {/* Rozmyty pas: odbicie | kopia zdjęcia | odbicie */}
-      <div className={styles.mirrorBlurRow}>
-        <div className={cx(styles.mirrorSide, styles.mirrorLeft)}>{photo}</div>
-        <div className={styles.mirrorCenter}>{photo}</div>
-        <div className={cx(styles.mirrorSide, styles.mirrorRight)}>{photo}</div>
+      <div
+        className={styles.mirrorBlurRow}
+        style={{ "--mirror-img": blurImage } as React.CSSProperties}
+        aria-hidden="true"
+      >
+        <div className={cx(styles.mirrorSide, styles.mirrorLeft)}>
+          <div className={styles.mirrorImg} />
+        </div>
+        <div className={styles.mirrorCenter}>
+          <div className={styles.mirrorImg} />
+        </div>
+        <div className={cx(styles.mirrorSide, styles.mirrorRight)}>
+          <div className={styles.mirrorImg} />
+        </div>
       </div>
       {/* Ostre zdjęcie na wierzchu */}
-      <div className={styles.mirrorPhoto}>{photo}</div>
+      <div className={styles.mirrorPhoto}>
+        <Image src={src} alt={alt} fill sizes="(max-width: 960px) 200vw, 60vw" />
+      </div>
     </div>
   );
 }
