@@ -231,6 +231,8 @@ export const ADDRESS = {
   street: "ul. Koński Jar 6",
   city: "02-785 Warszawa",
   transit: "Stacja metra Ursynów",
+  /** Współrzędne klubu (punkt „Zdrofit” w OpenStreetMap) – do danych dla Google. */
+  geo: { latitude: 52.163748, longitude: 21.025957 },
 };
 
 export const QUALIFICATIONS: string[] = [];

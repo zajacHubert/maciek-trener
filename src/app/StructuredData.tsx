@@ -81,6 +81,7 @@ const data = {
         addressRegion: "mazowieckie",
         addressCountry: "PL",
       },
+      geo: { "@type": "GeoCoordinates", ...ADDRESS.geo },
       areaServed: [
         { "@type": "City", name: "Warszawa" },
         { "@type": "AdministrativeArea", name: "Ursynów" },
