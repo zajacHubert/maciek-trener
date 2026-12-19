@@ -86,14 +86,12 @@
 }
 
 .btnPrimary {
-  background: var(--accent-strong);
-  border-color: var(--accent-strong);
+  background: var(--accent);
   color: var(--text);
 }
 
 .btnPrimary:hover {
   background: transparent;
-  border-color: var(--accent);
   color: var(--accent);
 }
 
@@ -207,8 +205,7 @@
 }
 
 .nav .navCta:hover {
-  background: var(--accent-strong);
-  border-color: var(--accent-strong);
+  background: var(--accent);
   color: var(--text);
 }
 
@@ -470,7 +467,7 @@
 
 .stats {
   padding: clamp(64px, 9vw, 100px) 0;
-  background: var(--accent-strong);
+  background: var(--accent);
   text-align: center;
 }
 
@@ -1186,7 +1183,7 @@
   letter-spacing: 0.14em;
   text-transform: uppercase;
   padding: 6px 16px;
-  background: var(--accent-strong);
+  background: var(--accent);
   color: var(--text);
 }
 
@@ -1259,7 +1256,7 @@
   font-size: var(--fs-small);
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  background: var(--accent-strong);
+  background: var(--accent);
   color: var(--text);
 }
 
@@ -2079,7 +2076,7 @@
   .nav .navCta:hover {
     border: none;
     border-top: 1px solid var(--line);
-    background: var(--accent-strong);
+    background: var(--accent);
     color: var(--text);
   }
 
