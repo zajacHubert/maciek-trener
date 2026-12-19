@@ -1961,6 +1961,24 @@
     padding: 8px;
   }
 
+  /* Checkbox menu: niewidoczny, ale dostępny z klawiatury i dla czytnika
+     ekranu (display: none wyłączyłby go z obu). Fokus pokazuje burger. */
+  .navToggle {
+    display: block;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    opacity: 0;
+  }
+
+  .navToggle:focus-visible ~ .burger {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
   /* Instagram w nagłówku, tuż na lewo od przycisku menu (margin-left: auto
      odsuwa go od logo, burger stoi zaraz za nim) */
   .headerInstagram {

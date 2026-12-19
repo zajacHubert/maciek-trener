@@ -73,13 +73,20 @@ export default function Home() {
             <InstagramIcon />
           </a>
 
+          {/* Checkbox jest ukryty tylko wizualnie – da się na niego wejść
+              Tabem, a czytnik ekranu ogłasza „Menu, zaznaczone/niezaznaczone” */}
           <input
             type="checkbox"
             id="nav-toggle"
             className={styles.navToggle}
-            aria-label="Otwórz menu"
+            aria-label="Menu"
+            aria-controls="site-nav"
           />
-          <label htmlFor="nav-toggle" className={styles.burger}>
+          <label
+            htmlFor="nav-toggle"
+            className={styles.burger}
+            aria-hidden="true"
+          >
             <span />
             <span />
             <span />
@@ -132,7 +139,7 @@ export default function Home() {
 
           <div className={styles.heroContent}>
             <h1 className={styles.heroTitle}>
-              Maciej Lubowski
+              Maciej Lubowski{" "}
               <span className={styles.heroSubtitle}>
                 Trener personalny{" "}
                 <span className={styles.heroCity}>Warszawa Ursynów</span>
@@ -172,7 +179,7 @@ export default function Home() {
             <ul className={styles.statsGrid}>
               {STATS.map((stat) => (
                 <li key={stat.label} className={styles.stat}>
-                  <StatValue value={stat.value} sinceYear={stat.sinceYear} />
+                  <StatValue value={stat.value} sinceYear={stat.sinceYear} />{" "}
                   <span className={styles.statLabel}>{stat.label}</span>
                 </li>
               ))}
@@ -381,7 +388,7 @@ export default function Home() {
           <div className={cx(styles.container, styles.about)}>
             <div className={cx(styles.aboutText, styles.ctaText)}>
               <h2 className={styles.ctaTitle}>
-                <span>Gotowy na zmianę?</span>
+                <span>Gotowy na zmianę?</span>{" "}
                 <span>Poprowadzę Cię krok po kroku</span>
               </h2>
               <a href="#kontakt" className={styles.btnPrimary}>
