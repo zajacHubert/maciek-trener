@@ -1,7 +1,6 @@
 import {
   ADDRESS,
   CONTACT,
-  FAQ,
   INSTAGRAM_URL,
   ONLINE_PLAN,
   PLANS,
@@ -107,17 +106,6 @@ const data = {
           },
         })),
       },
-    },
-    {
-      "@type": "FAQPage",
-      "@id": `${SITE.url}/#faq`,
-      url: `${SITE.url}/`,
-      inLanguage: "pl-PL",
-      mainEntity: FAQ.map((item) => ({
-        "@type": "Question",
-        name: item.question,
-        acceptedAnswer: { "@type": "Answer", text: item.answer },
-      })),
     },
   ],
 };

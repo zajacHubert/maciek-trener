@@ -9,7 +9,6 @@ import StructuredData from "./StructuredData";
 import {
   ADDRESS,
   CONTACT,
-  FAQ,
   FEATURED_LABEL,
   INSTAGRAM_URL,
   PHONE_URL,
@@ -448,21 +447,6 @@ export default function Home() {
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
             />
-          </div>
-        </section>
-
-        <section id="faq" className={cx(styles.section, styles.sectionAlt)}>
-          <div className={styles.container}>
-            <p className={styles.eyebrow}>FAQ</p>
-            <h2 className={styles.sectionTitle}>Najczęstsze pytania</h2>
-            <div className={styles.faq}>
-              {FAQ.map((item) => (
-                <article key={item.question} className={styles.faqItem}>
-                  <h3>{item.question}</h3>
-                  <p>{item.answer}</p>
-                </article>
-              ))}
-            </div>
           </div>
         </section>
 

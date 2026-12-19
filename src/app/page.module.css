@@ -2302,25 +2302,3 @@
   height: 2px;
   background: var(--accent);
 }
-
-.faq {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(28px, 4vw, 48px) clamp(32px, 5vw, 64px);
-}
-
-.faqItem {
-  padding-top: 20px;
-  border-top: 1px solid var(--line);
-}
-
-.faqItem h3 {
-  font-size: var(--fs-h3);
-  margin-bottom: 10px;
-}
-
-@media (max-width: 960px) {
-  .faq {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
