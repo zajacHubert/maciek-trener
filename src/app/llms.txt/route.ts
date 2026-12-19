@@ -2,16 +2,27 @@ import {
   ADDRESS,
   CONTACT,
   INSTAGRAM_URL,
+  NAV,
   ONLINE_PLAN,
   PARTNER_CARDS,
+  PHONE_URL,
   PLANS,
   QUALIFICATIONS,
   SINGLE_SESSION,
   SITE,
+  WHATSAPP_URL,
 } from "../data";
+
+// /llms.txt – opis strony dla asystentów AI (format: llmstxt.org).
+// Lighthouse („Przeglądanie agentowe”) wymaga nagłówka H1 i linków
+// w formacie Markdown [tekst](adres) – same adresy nie wystarczą.
 
 const plan = (p: { name: string; price: string; features: string[] }) =>
   `- **${p.name}** – ${p.price}: ${p.features.join(", ")}`;
+
+const MAP_URL = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+  `${ADDRESS.place}, ${ADDRESS.street}, ${ADDRESS.city}`,
+)}`;
 
 export function GET() {
   const body = [
@@ -19,13 +30,24 @@ export function GET() {
     "",
     `> ${SITE.description}`,
     "",
+    "## Strona",
+    "",
+    `- [Strona główna](${SITE.url})`,
+    ...NAV.filter((item) => item.href !== "#start").map(
+      (item) => `- [${item.label}](${SITE.url}/${item.href})`,
+    ),
+    "",
     "## Kontakt",
     "",
-    `- Strona: ${SITE.url}`,
-    `- Telefon: ${CONTACT.phone}`,
-    `- E-mail: ${CONTACT.email}`,
-    `- Instagram: ${INSTAGRAM_URL}`,
-    `- Miejsce treningów: ${ADDRESS.place}, ${ADDRESS.street}, ${ADDRESS.city} (Ursynów, przy stacji metra Ursynów, blisko Natolina i Kabat)`,
+    `- Telefon: [${CONTACT.phone}](${PHONE_URL})`,
+    `- WhatsApp: [${CONTACT.phone}](${WHATSAPP_URL})`,
+    `- E-mail: [${CONTACT.email}](mailto:${CONTACT.email})`,
+    `- Instagram: [@${CONTACT.instagram}](${INSTAGRAM_URL})`,
+    `- Formularz kontaktowy: [${SITE.url}/#kontakt](${SITE.url}/#kontakt)`,
+    "",
+    "## Miejsce treningów",
+    "",
+    `- [${ADDRESS.place}, ${ADDRESS.street}, ${ADDRESS.city}](${MAP_URL}) – Ursynów, przy stacji metra Ursynów, blisko Natolina i Kabat`,
     `- Karty honorowane w klubie: ${PARTNER_CARDS.map((c) => c.name).join(", ")}`,
     "",
     ...(QUALIFICATIONS.length > 0
