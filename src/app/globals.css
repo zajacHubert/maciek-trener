@@ -7,6 +7,10 @@
   --muted: #bdbdbd;
   --line: rgba(255, 255, 255, 0.18);
   --accent: #fe6148;
+  /* Pomarańcz pod białym tekstem (przyciski, pasek statystyk, etykiety):
+     najjaśniejszy odcień z kontrastem 4,5:1 (WCAG AA). Pomarańczowe
+     napisy na ciemnym tle zostają w --accent. */
+  --accent-strong: #ca4d39;
   --accent-dark: #a94130;
   --accent-light: #ffcac2;
   --error: #ff4d5e;
