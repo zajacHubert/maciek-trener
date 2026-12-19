@@ -1,7 +1,6 @@
 import {
   ADDRESS,
   CONTACT,
-  FAQ,
   INSTAGRAM_URL,
   ONLINE_PLAN,
   PARTNER_CARDS,
@@ -38,9 +37,6 @@ export function GET() {
     ...PLANS.map(plan),
     plan(ONLINE_PLAN),
     "",
-    "## Najczęstsze pytania",
-    "",
-    ...FAQ.flatMap((item) => [`### ${item.question}`, "", item.answer, ""]),
   ].join("\n");
 
   return new Response(body, {
