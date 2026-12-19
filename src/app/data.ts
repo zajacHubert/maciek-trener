@@ -8,7 +8,8 @@ export const SITE = {
   name: "Maciej Lubowski – Trener personalny",
   title: "Trener personalny Warszawa Ursynów | Maciej Lubowski",
   description:
-    "Maciej Lubowski – trener personalny w Warszawie na Ursynowie (Zdrofit Koński Jar, metro Ursynów, blisko Natolina i Kabat). Ponad 10 lat doświadczenia, plan treningowy i dieta. Bezpłatna konsultacja.",
+    // Do ~160 znaków – dłuższy opis Google ucina w wynikach wyszukiwania
+    "Maciej Lubowski – trener personalny Warszawa Ursynów. Bezpłatna konsultacja, plan treningowy i dieta, 10+ lat doświadczenia. Zdrofit Koński Jar, metro Ursynów.",
 };
 
 export const NAV = [

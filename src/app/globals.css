@@ -45,6 +45,13 @@ html {
   scroll-padding-top: var(--header-h);
 }
 
+/* Wyłączone animacje w systemie – kotwice przeskakują od razu */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
 body {
   /* clip zamiast hidden: nie tworzy kontenera przewijania, więc nie psuje
      kotwic ani position: sticky */

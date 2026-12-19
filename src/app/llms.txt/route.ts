@@ -21,7 +21,7 @@ export function GET() {
     "",
     "## Kontakt",
     "",
-    `- Strona: ${SITE.url}/`,
+    `- Strona: ${SITE.url}`,
     `- Telefon: ${CONTACT.phone}`,
     `- E-mail: ${CONTACT.email}`,
     `- Instagram: ${INSTAGRAM_URL}`,

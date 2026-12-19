@@ -5,7 +5,7 @@ import { SITE } from "./data";
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     {
-      url: `${SITE.url}/`,
+      url: SITE.url,
       changeFrequency: "monthly",
       priority: 1,
       images: [

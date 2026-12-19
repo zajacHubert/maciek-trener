@@ -24,7 +24,7 @@ const data = {
     {
       "@type": "WebSite",
       "@id": `${SITE.url}/#website`,
-      url: `${SITE.url}/`,
+      url: SITE.url,
       name: SITE.name,
       description: SITE.description,
       inLanguage: "pl-PL",
@@ -35,7 +35,7 @@ const data = {
       "@id": `${SITE.url}/#person`,
       name: "Maciej Lubowski",
       jobTitle: "Trener personalny",
-      url: `${SITE.url}/`,
+      url: SITE.url,
       image: `${SITE.url}/images/trener-na-silowni.jpeg`,
       telephone: CONTACT.phone,
       email: CONTACT.email,
@@ -63,7 +63,7 @@ const data = {
       "@id": `${SITE.url}/#business`,
       name: SITE.name,
       description: SITE.description,
-      url: `${SITE.url}/`,
+      url: SITE.url,
       image: [
         `${SITE.url}/images/trener-na-silowni.jpeg`,
         `${SITE.url}/images/trener-pozdrawia.jpg`,

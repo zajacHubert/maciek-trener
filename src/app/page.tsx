@@ -48,6 +48,10 @@ const PREMIUM_PLAN = PLANS.reduce((max, plan) =>
 export default function Home() {
   return (
     <>
+      {/* Widoczny dopiero po wciśnięciu Tab – pozwala ominąć menu */}
+      <a href="#tresc" className={styles.skipLink}>
+        Przejdź do treści
+      </a>
       <header className={styles.header}>
         <div className={styles.headerInner}>
           <a href="#start" className={styles.brand}>
@@ -117,7 +121,7 @@ export default function Home() {
       </header>
 
       <StructuredData />
-      <main>
+      <main id="tresc" tabIndex={-1} className={styles.main}>
         <section id="start" className={styles.hero}>
           {/* Pierwsza klatka filmu – lekki obrazek widoczny od razu, zanim
               film się załaduje (osobny kadr na telefon i komputer) */}

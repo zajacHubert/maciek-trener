@@ -59,6 +59,8 @@ export default function Transformations({
                 slide === i && styles.slideCurrent,
               )}
               tabIndex={0}
+              // Czytnik ekranu ogłasza kartę nagłówkiem, nie całym tekstem
+              aria-labelledby={`metamorfoza-${i}`}
               onMouseEnter={() => setActive(i)}
               onFocus={() => setActive(i)}
               onBlur={() => setActive(null)}
@@ -94,7 +96,10 @@ export default function Transformations({
               </p>
 
               <div className={styles.transformationInfo}>
-                <h3 className={styles.transformationTitle}>
+                <h3
+                  id={`metamorfoza-${i}`}
+                  className={styles.transformationTitle}
+                >
                   {item.name} <span>/ {item.age}</span>
                 </h3>
                 <dl className={styles.transformationStats}>
