@@ -53,8 +53,16 @@ export default function HeroVideo({ className }: { className: string }) {
       start();
       return;
     }
+    // Zdarzenie `load` czeka na wszystkie zasoby strony – przy pierwszej
+    // wizycie na danych komórkowych (np. po zeskanowaniu kodu QR) potrafi
+    // przyjść po wielu sekundach albo wcale, gdy jakieś żądanie zawiśnie.
+    // Dlatego najpóźniej po 2,5 s zaczynamy pobierać film i tak.
+    const timer = window.setTimeout(start, 2500);
     window.addEventListener("load", start, { once: true });
-    return () => window.removeEventListener("load", start);
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener("load", start);
+    };
   }, []);
 
   // Źródła dodane po fakcie – trzeba kazać przeglądarce je wczytać.
@@ -91,18 +99,58 @@ export default function HeroVideo({ className }: { className: string }) {
     });
     observer.observe(video);
 
+    // Strażnik: co 2 s sprawdza, czy film faktycznie idzie. Jeśli powinien
+    // grać, a stoi (przeglądarka go wstrzymała albo pobieranie się zacięło
+    // na słabym łączu), ponawiamy odtwarzanie; po ~8 s bez postępu
+    // wczytujemy plik od nowa.
+    let lastTime = -1;
+    let stuckTicks = 0;
+    const watchdog = window.setInterval(() => {
+      if (document.hidden || !visible) {
+        stuckTicks = 0;
+        return;
+      }
+      if (video.paused) {
+        play();
+        return;
+      }
+      if (video.currentTime === lastTime) {
+        stuckTicks += 1;
+        if (stuckTicks >= 4) {
+          stuckTicks = 0;
+          video.load();
+          play();
+        }
+      } else {
+        stuckTicks = 0;
+      }
+      lastTime = video.currentTime;
+    }, 2000);
+
     video.addEventListener("ended", restart);
+    // Pierwsze play() bywa odrzucone, bo danych jeszcze nie ma – gdy
+    // dojdą, próbujemy ponownie. To samo, gdy przeglądarka sama wstrzyma
+    // film albo pobieranie stanie.
+    video.addEventListener("canplay", play);
+    video.addEventListener("pause", play);
+    video.addEventListener("stalled", play);
     document.addEventListener("visibilitychange", play);
     window.addEventListener("pageshow", play);
     document.addEventListener("touchend", play, { passive: true });
     document.addEventListener("click", play);
+    window.addEventListener("scroll", play, { passive: true });
 
     video.load();
     play();
 
     return () => {
       observer.disconnect();
+      window.clearInterval(watchdog);
       video.removeEventListener("ended", restart);
+      video.removeEventListener("canplay", play);
+      video.removeEventListener("pause", play);
+      video.removeEventListener("stalled", play);
+      window.removeEventListener("scroll", play);
       document.removeEventListener("visibilitychange", play);
       window.removeEventListener("pageshow", play);
       document.removeEventListener("touchend", play);
